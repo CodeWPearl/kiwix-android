@@ -102,7 +102,7 @@ jobs:
         if: ${{ github.event_name == 'release' }}
         uses: ncipollo/release-action@v1
         with:
-          artifacts: "app/build/outputs/apk/standalone/*.apk"
+          artifacts: "app/build/outputs/apk/standalone/*.apk,app/build/outputs/mapping/standalone/mapping.txt"
           token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ env.TAG }}
           allowUpdates: true
