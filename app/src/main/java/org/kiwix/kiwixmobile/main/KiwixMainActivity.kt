@@ -192,6 +192,13 @@ class KiwixMainActivity : CoreMainActivity() {
         // Load the menu when UI is attached to screen.
         leftDrawerMenu.addAll(leftNavigationDrawerMenuItems)
       }
+      LaunchedEffect(Unit) {
+        // TEST ONLY: makes the app crash on request, to compare crash reports.
+        if (intent?.hasExtra("try_crash") == true) {
+          delay(HUNDERED.toLong().milliseconds)
+          error("Test crash")
+        }
+      }
       LaunchedEffect(navController) {
         navController.addOnDestinationChangedListener(finishActionModeOnDestinationChange)
       }
